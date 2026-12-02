@@ -15,10 +15,55 @@ const navigation = [
   { label: 'Contato', path: '/contato' },
 ]
 
+const searchIndex = [
+  { path: '/', terms: ['início', 'home', 'principal'] },
+  {
+    path: '/sistemas-fiscais',
+    terms: ['sistema', 'sistemas', 'fiscal', 'fiscais', 'nota fiscal', 'nf-e', 'nfc-e', 'digisat', 'gestão'],
+  },
+  {
+    path: '/certificados-digitais',
+    terms: ['certificado', 'certificados', 'digital', 'digitais', 'e-cpf', 'e-cnpj'],
+  },
+  {
+    path: '/tef-smart-pos',
+    terms: ['tef', 'smart pos', 'pos', 'maquininha', 'pagamento', 'cartão'],
+  },
+  {
+    path: '/equipamentos',
+    terms: ['equipamento', 'equipamentos', 'impressora', 'computador', 'leitor', 'suprimentos'],
+  },
+  {
+    path: '/assistencia-tecnica',
+    terms: ['assistência', 'assistencia', 'técnica', 'tecnica', 'manutenção', 'manutencao', 'conserto', 'suporte'],
+  },
+  {
+    path: '/automacao-comercial',
+    terms: ['automação', 'automacao', 'comercial', 'comércio', 'loja'],
+  },
+  {
+    path: '/sobre',
+    terms: ['sobre', 'empresa', 'vtec', 'quem somos'],
+  },
+  {
+    path: '/contato',
+    terms: ['contato', 'telefone', 'whatsapp', 'endereço', 'endereco', 'localização'],
+  },
+]
+
+function normalizeText(value: string) {
+  return value
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase()
+    .trim()
+}
+
 function Header() {
   const [menuOpen, setMenuOpen] = useState(false)
   const [searchOpen, setSearchOpen] = useState(false)
   const [searchTerm, setSearchTerm] = useState('')
+  const [searchMessage, setSearchMessage] = useState('')
   const navigate = useNavigate()
 
   const closeMenu = () => setMenuOpen(false)
@@ -26,20 +71,27 @@ function Header() {
   function handleSearch(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
 
-    const term = searchTerm.trim().toLocaleLowerCase('pt-BR')
+    const term = normalizeText(searchTerm)
 
-    if (!term) return
+    if (!term) {
+      setSearchMessage('Digite o que você está procurando.')
+      return
+    }
 
-    const result = navigation.find((item) =>
-      item.label.toLocaleLowerCase('pt-BR').includes(term),
+    const result = searchIndex.find((item) =>
+      item.terms.some((word) => normalizeText(word).includes(term) || term.includes(normalizeText(word))),
     )
 
     if (result) {
       navigate(result.path)
       setSearchTerm('')
+      setSearchMessage('')
       setSearchOpen(false)
       closeMenu()
+      return
     }
+
+    setSearchMessage('Não encontramos esse assunto. Tente outra palavra ou fale com nossa equipe.')
   }
 
   return (
@@ -72,7 +124,10 @@ function Header() {
             type="button"
             aria-label={searchOpen ? 'Fechar busca' : 'Abrir busca'}
             aria-expanded={searchOpen}
-            onClick={() => setSearchOpen(!searchOpen)}
+            onClick={() => {
+              setSearchOpen(!searchOpen)
+              setSearchMessage('')
+            }}
           >
             {searchOpen ? <X size={21} /> : <Search size={21} />}
           </button>
@@ -94,7 +149,10 @@ function Header() {
           <input
             type="search"
             value={searchTerm}
-            onChange={(event) => setSearchTerm(event.target.value)}
+            onChange={(event) => {
+              setSearchTerm(event.target.value)
+              setSearchMessage('')
+            }}
             placeholder="O que você está procurando?"
             aria-label="Pesquisar no site"
             autoFocus
@@ -102,6 +160,11 @@ function Header() {
           <button type="submit" aria-label="Pesquisar">
             <Search size={20} />
           </button>
+          {searchMessage && (
+            <p className="search-message" role="status">
+              {searchMessage}
+            </p>
+          )}
         </form>
       )}
     </header>
