@@ -758,6 +758,7 @@ img {
   line-height: 1.9;
 }
 
+
 .vtec-contact-grid {
   width: min(1100px, calc(100% - 48px));
   margin: 0 auto;
@@ -768,25 +769,35 @@ img {
 }
 
 .vtec-contact-card {
-  min-height: 230px;
+  min-height: 250px;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  padding: 28px;
+  padding: 30px;
   color: var(--color-dark);
   background: var(--color-white);
-  border: 1px solid rgba(135, 135, 135, 0.2);
+  border: 1px solid #e5e7ed;
   border-radius: 10px;
-  transition: transform 0.2s ease, border-color 0.2s ease;
+  text-decoration: none;
+  transition:
+    transform 0.2s ease,
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
 }
 
 .vtec-contact-card:hover {
-  transform: translateY(-4px);
+  transform: translateY(-5px);
   border-color: var(--color-primary);
+  box-shadow: 0 14px 35px rgba(16, 16, 57, 0.09);
+}
+
+.vtec-contact-card:focus-visible {
+  outline: 3px solid rgba(244, 119, 33, 0.35);
+  outline-offset: 4px;
 }
 
 .vtec-contact-card > svg {
-  margin-bottom: 20px;
+  margin-bottom: 22px;
   color: var(--color-primary);
 }
 
@@ -799,17 +810,41 @@ img {
 
 .vtec-contact-card p {
   margin: 4px 0;
+  color: var(--color-text);
   font-size: 14px;
   line-height: 1.6;
 }
 
 .vtec-contact-card span {
+  display: flex;
+  align-items: center;
+  gap: 7px;
   margin-top: auto;
-  padding-top: 18px;
+  padding-top: 20px;
   color: var(--color-primary);
   font-size: 13px;
   font-weight: 700;
 }
+
+@media (max-width: 800px) {
+  .vtec-contact-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 560px) {
+  .vtec-contact-grid {
+    width: min(100% - 36px, 420px);
+    grid-template-columns: 1fr;
+    padding: 45px 0 65px;
+  }
+
+  .vtec-contact-card {
+    min-height: 220px;
+    padding: 25px;
+  }
+}
+
 
 /* Rodapé */
 
@@ -1141,5 +1176,220 @@ img {
     transition-duration: 0.01ms !important;
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
+  }
+}
+
+.vtec-service-intro {
+  display: grid;
+  grid-template-columns: 1fr 180px;
+  align-items: center;
+  gap: 40px;
+  padding: 50px 0;
+}
+
+.vtec-service-intro h2,
+.vtec-service-solutions h2,
+.vtec-service-benefits h2 {
+  margin: 12px 0 16px;
+  color: var(--color-dark);
+  font-size: clamp(28px, 4vw, 38px);
+}
+
+.vtec-service-intro p,
+.vtec-solution-card p {
+  color: var(--color-text);
+  line-height: 1.8;
+}
+
+.vtec-service-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 150px;
+  height: 150px;
+  margin: auto;
+  color: var(--color-primary);
+  background: #fff3e9;
+  border-radius: 28px;
+}
+
+.vtec-service-solutions,
+.vtec-service-benefits {
+  padding: 45px 0;
+}
+
+.vtec-solution-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+  margin-top: 28px;
+}
+
+.vtec-solution-card {
+  padding: 28px;
+  background: #fff;
+  border: 1px solid var(--color-gray);
+  border-radius: 14px;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.vtec-solution-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 30px rgba(16, 16, 57, 0.08);
+}
+
+.vtec-solution-card h3 {
+  margin: 0 0 12px;
+  color: var(--color-dark);
+  font-size: 20px;
+}
+
+.vtec-solution-card p {
+  margin: 0;
+}
+
+@media (max-width: 700px) {
+  .vtec-service-intro {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  .vtec-service-icon {
+    width: 110px;
+    height: 110px;
+  }
+
+  .vtec-solution-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+
+.vtec-about-content {
+  max-width: 1100px;
+}
+
+.vtec-about-intro {
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+  gap: 60px;
+  padding-bottom: 65px;
+}
+
+.vtec-about-intro p {
+  margin: 0 0 16px;
+  color: #596176;
+  font-size: 15px;
+  line-height: 1.8;
+}
+
+.vtec-about-highlights {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+  margin: 0 0 75px;
+}
+
+.vtec-about-highlights article {
+  min-height: 110px;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 24px;
+  background: var(--color-white);
+  border: 1px solid #e5e7ed;
+  border-radius: 10px;
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.vtec-about-highlights article:hover {
+  transform: translateY(-5px);
+  border-color: var(--color-primary);
+  box-shadow: 0 14px 35px rgba(16, 16, 57, 0.09);
+}
+
+.vtec-about-highlights article > svg {
+  flex-shrink: 0;
+  color: var(--color-primary);
+}
+
+.vtec-about-highlights strong,
+.vtec-about-highlights span {
+  display: block;
+}
+
+.vtec-about-highlights strong {
+  margin-bottom: 6px;
+  color: var(--color-dark);
+  font-family: var(--font-heading);
+  font-size: 17px;
+}
+
+.vtec-about-highlights span {
+  color: #596176;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.vtec-about-areas {
+  padding-bottom: 75px;
+}
+
+.vtec-about-areas h2 {
+  margin-bottom: 32px;
+}
+
+.vtec-about-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.vtec-about-support {
+  display: grid;
+  grid-template-columns: 1fr 150px;
+  align-items: center;
+  gap: 40px;
+  padding: 55px 0;
+}
+
+.vtec-about-support p {
+  max-width: 650px;
+  color: #596176;
+  font-size: 15px;
+  line-height: 1.8;
+}
+
+.vtec-about-support-icon {
+  width: 130px;
+  height: 130px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: auto;
+  color: var(--color-primary);
+  background: rgba(244, 119, 33, 0.1);
+  border-radius: 9px;
+}
+
+@media (max-width: 700px) {
+  .vtec-about-intro {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .vtec-about-highlights,
+  .vtec-about-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .vtec-about-support {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .vtec-about-support-icon {
+    width: 110px;
+    height: 110px;
   }
 }
