@@ -95,14 +95,35 @@ function Header() {
   }
 
   return (
-    <header className="site-header">
+    <>
+      <a className="skip-link" href="#conteudo-principal">
+        Pular para o conteúdo
+      </a>
+
+      <div className="top-bar">
+        <div className="top-bar-inner">
+          <a
+            href="https://wa.me/5588999572988"
+            target="_blank"
+            rel="noreferrer"
+          >
+            WhatsApp (88) 99957-2988
+          </a>
+          <Link to="/contato">Vamos conversar?</Link>
+        </div>
+      </div>
+
+      <header className="site-header">
       <div className="header-container">
         <Link to="/" className="brand" onClick={closeMenu}>
           <span className="brand-name">VTEC</span>
           <span className="brand-description">INFORMÁTICA E AUTOMAÇÃO</span>
         </Link>
 
-        <nav className={`main-navigation ${menuOpen ? 'is-open' : ''}`}>
+        <nav
+          className={`main-navigation ${menuOpen ? 'is-open' : ''}`}
+          aria-label="Navegação principal"
+        >
           {navigation.map((item) => (
             <NavLink
               key={item.path}
@@ -167,7 +188,8 @@ function Header() {
           )}
         </form>
       )}
-    </header>
+      </header>
+    </>
   )
 }
 

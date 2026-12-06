@@ -3,13 +3,16 @@ import { Link } from 'react-router-dom'
 import {
   ArrowRight,
   ShieldCheck,
-  Monitor,
-  Headset,
-  Zap,
-  Printer,
   CreditCard,
+  Printer,
+  Headset,
   Settings,
   CheckCircle2,
+  Phone,
+  MessageCircle,
+  CalendarDays,
+  Layers,
+  MapPin,
 } from 'lucide-react'
 
 const services = [
@@ -57,17 +60,35 @@ const highlights = [
   'Suporte e orientação especializada',
 ]
 
+const stats = [
+  {
+    icon: CalendarDays,
+    number: '28',
+    label: 'anos de experiência no mercado',
+  },
+  {
+    icon: Layers,
+    number: '6',
+    label: 'soluções para o seu negócio',
+  },
+  {
+    icon: MapPin,
+    number: '1998',
+    label: 'fundação em Lavras da Mangabeira – CE',
+  },
+]
+
 function Home() {
   return (
     <>
-      <section className="home-hero">
+      <section className="home-hero" aria-labelledby="home-hero-title">
         <div className="home-hero-inner">
           <div className="home-hero-copy">
             <span className="home-eyebrow">
               SISTEMAS • AUTOMAÇÃO • TECNOLOGIA
             </span>
 
-            <h1>
+            <h1 id="home-hero-title">
               A tecnologia certa para fazer seu negócio <span>evoluir.</span>
             </h1>
 
@@ -86,116 +107,150 @@ function Home() {
               </Link>
             </div>
 
-            <div className="home-highlights">
+            <ul className="home-highlights">
               {highlights.map((item) => (
-                <div key={item}>
-                  <CheckCircle2 size={17} />
+                <li key={item}>
+                  <CheckCircle2 size={17} aria-hidden="true" />
                   <span>{item}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section
+        className="home-services-overlap"
+        aria-labelledby="home-services-title"
+      >
+        <div className="vtec-content home-services-content">
+          <div className="vtec-section-heading">
+            <span className="vtec-eyebrow">NOSSAS SOLUÇÕES</span>
+            <h2 id="home-services-title">
+              Tudo o que sua empresa precisa em tecnologia.
+            </h2>
+            <p>
+              Conheça nossas soluções para simplificar processos e
+              melhorar a rotina do seu negócio.
+            </p>
+          </div>
+
+          <div className="vtec-service-grid">
+            {services.map(({ title, description, path, icon: Icon }) => (
+              <Link to={path} className="vtec-service-card" key={path}>
+                <div className="service-icon">
+                  <Icon size={27} aria-hidden="true" />
+                </div>
+                <h3>{title}</h3>
+                <p>{description}</p>
+                <span>
+                  Saiba mais <ArrowRight size={16} aria-hidden="true" />
+                </span>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section
+        className="home-institutional"
+        aria-labelledby="home-institutional-title"
+      >
+        <div className="vtec-content">
+          <div className="home-institutional-inner">
+            <div className="home-institutional-copy">
+              <span className="vtec-eyebrow">SOBRE A VTEC</span>
+              <h2 id="home-institutional-title">
+                Tecnologia, confiança e experiência desde 1998.
+              </h2>
+              <p>
+                Desde 1998, a VTEC Informática e Automação acompanha as
+                necessidades de empresas e comércios, oferecendo soluções
+                em informática e automação comercial.
+              </p>
+              <p>
+                Fundada em 20 de março de 1998, em Lavras da Mangabeira,
+                no Ceará, a VTEC iniciou sua trajetória no comércio de
+                equipamentos e suprimentos de informática e ampliou sua
+                atuação para automação comercial, sistemas fiscais,
+                pagamentos digitais e serviços técnicos.
+              </p>
+              <Link to="/sobre" className="vtec-primary-button">
+                Conheça a VTEC <ArrowRight size={18} />
+              </Link>
+            </div>
+
+            <div className="home-stats">
+              {stats.map(({ icon: Icon, number, label }) => (
+                <div className="home-stat" key={label}>
+                  <Icon size={30} aria-hidden="true" />
+                  <strong className="home-stat-number">{number}</strong>
+                  <span className="home-stat-label">{label}</span>
                 </div>
               ))}
             </div>
           </div>
-
-          <div className="home-hero-visual" aria-label="Soluções de informática e automação comercial">
-            <div className="home-visual-glow" />
-
-            <div className="home-device-card home-monitor">
-              <div className="device-top">
-                <span />
-                <span />
-                <span />
-              </div>
-              <div className="monitor-screen">
-                <div className="screen-sidebar" />
-                <div className="screen-content">
-                  <div />
-                  <div />
-                  <div />
-                  <div />
-                </div>
-              </div>
-              <Monitor size={34} />
-              <span className="device-label">Sistemas de gestão</span>
-            </div>
-
-            <div className="home-device-card home-pos">
-              <CreditCard size={38} />
-              <span className="device-label">Smart POS</span>
-            </div>
-
-            <div className="home-device-card home-printer">
-              <Printer size={38} />
-              <span className="device-label">Equipamentos</span>
-            </div>
-
-            <div className="home-visual-badge">
-              <Zap size={18} />
-              <span>Tecnologia para sua empresa</span>
-            </div>
-          </div>
         </div>
       </section>
 
-      <section className="home-services vtec-content">
-        <div className="vtec-section-heading">
-          <span className="vtec-eyebrow">NOSSAS SOLUÇÕES</span>
-          <h2>Tudo o que sua empresa precisa em tecnologia.</h2>
-          <p>
-            Conheça nossas soluções para simplificar processos e
-            melhorar a rotina do seu negócio.
-          </p>
-        </div>
-
-        <div className="vtec-service-grid">
-          {services.map(({ title, description, path, icon: Icon }) => (
-            <Link to={path} className="vtec-service-card" key={path}>
-              <div className="service-icon">
-                <Icon size={27} />
-              </div>
-              <h3>{title}</h3>
-              <p>{description}</p>
-              <span>
-                Saiba mais <ArrowRight size={16} />
-              </span>
-            </Link>
-          ))}
-        </div>
-      </section>
-
-      <section className="home-about">
-        <div className="home-about-inner">
-          <div className="home-about-mark">
-            <span>VTEC</span>
-            <small>INFORMÁTICA E AUTOMAÇÃO</small>
-            <div className="about-mark-line" />
-            <Settings size={48} />
-          </div>
-
-          <div className="home-about-copy">
-            <span className="vtec-eyebrow">SOBRE A VTEC</span>
-            <h2>Mais tecnologia, mais praticidade para o seu negócio.</h2>
+      <section
+        className="home-commitment"
+        aria-labelledby="home-commitment-title"
+      >
+        <div className="home-commitment-inner">
+          <span className="home-eyebrow">NOSSO COMPROMISSO</span>
+          <h2 id="home-commitment-title" className="visually-hidden">
+            Nosso compromisso
+          </h2>
+          <blockquote>
             <p>
-              A VTEC oferece soluções em informática e automação comercial
-              para atender às necessidades de empresas e comerciantes.
-              Nosso objetivo é aproximar a tecnologia da rotina de quem empreende.
+              “Tecnologia próxima de quem faz o comércio acontecer.”
             </p>
-            <Link to="/sobre" className="vtec-primary-button">
-              Conheça a VTEC <ArrowRight size={18} />
-            </Link>
-          </div>
+            <footer>— VTEC Informática e Automação</footer>
+          </blockquote>
+          <p className="home-commitment-text">
+            Nosso trabalho é entender as necessidades de cada negócio e
+            apresentar soluções tecnológicas que contribuam para uma
+            rotina mais organizada e eficiente.
+          </p>
         </div>
       </section>
 
-      <section className="home-cta">
-        <div>
-          <span className="home-eyebrow">VAMOS CONVERSAR?</span>
-          <h2>Encontre a solução ideal para sua empresa.</h2>
-          <p>
-            Entre em contato com nossa equipe e conheça as soluções da VTEC.
-          </p>
-          <Link to="/contato" className="home-cta-button">
-            Fale com nossa equipe <ArrowRight size={18} />
-          </Link>
+      <section className="home-doubts" aria-labelledby="home-doubts-title">
+        <div className="vtec-content">
+          <div className="vtec-section-heading home-doubts-heading">
+            <span className="vtec-eyebrow">FICOU ALGUMA DÚVIDA?</span>
+            <h2 id="home-doubts-title">Fale com nossa equipe</h2>
+            <p>
+              Entre em contato pelo WhatsApp ou por ligação e conheça as
+              soluções da VTEC para a sua empresa.
+            </p>
+          </div>
+
+          <div className="home-doubts-grid">
+            <a
+              className="home-doubt-card"
+              href="https://wa.me/5588999572988"
+              target="_blank"
+              rel="noreferrer"
+            >
+              <MessageCircle size={30} aria-hidden="true" />
+              <h3>WhatsApp</h3>
+              <p>(88) 99957-2988</p>
+              <span>
+                Iniciar conversa <ArrowRight size={16} aria-hidden="true" />
+              </span>
+            </a>
+
+            <a className="home-doubt-card" href="tel:+5588999572988">
+              <Phone size={30} aria-hidden="true" />
+              <h3>Ligação</h3>
+              <p>(88) 99957-2988</p>
+              <span>
+                Ligar agora <ArrowRight size={16} aria-hidden="true" />
+              </span>
+            </a>
+          </div>
         </div>
       </section>
     </>

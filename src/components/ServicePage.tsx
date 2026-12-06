@@ -29,7 +29,7 @@ function ServicePage({
   const whatsappUrl = `https://wa.me/5588999572988?text=${encodeURIComponent(`Olá! Gostaria de saber mais sobre ${title}.`)}`
 
   return (
-    <main className="vtec-page">
+    <div className="vtec-page">
       <section className="vtec-page-hero">
         <span className="vtec-eyebrow">SOLUÇÕES VTEC</span>
         <h1>{title}</h1>
@@ -99,7 +99,7 @@ function ServicePage({
           </Link>
         </section>
       </section>
-    </main>
+    </div>
   )
 }
 

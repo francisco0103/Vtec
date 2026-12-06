@@ -7,7 +7,7 @@ import {
 
 function Contato() {
   return (
-    <main className="vtec-page">
+    <div className="vtec-page">
       <section className="vtec-page-hero">
         <span className="vtec-eyebrow">ESTAMOS À DISPOSIÇÃO</span>
         <h1>Vamos conversar?</h1>
@@ -64,7 +64,7 @@ function Contato() {
           </a>
         </div>
       </section>
-    </main>
+    </div>
   )
 }
 

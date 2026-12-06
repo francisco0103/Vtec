@@ -19,6 +19,13 @@ function Footer() {
         </div>
 
         <div>
+          <h3>Informações legais</h3>
+          <Link to="/privacidade">Política de Privacidade</Link>
+          <Link to="/termos">Termos de Uso</Link>
+          <p>Site institucional, sem venda online direta.</p>
+        </div>
+
+        <div>
           <h3>Contato</h3>
           <a href="https://wa.me/5588999572988" target="_blank" rel="noreferrer">
             (88) 99957-2988
