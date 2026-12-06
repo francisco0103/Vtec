@@ -1,97 +1,30 @@
-
-import { useState, type FormEvent } from 'react'
-import { Link, NavLink, useNavigate } from 'react-router-dom'
-import { Menu, X, Search } from 'lucide-react'
-
-const navigation = [
-  { label: 'Início', path: '/' },
-  { label: 'Sistemas fiscais', path: '/sistemas-fiscais' },
-  { label: 'Certificados digitais', path: '/certificados-digitais' },
-  { label: 'TEF e Smart POS', path: '/tef-smart-pos' },
-  { label: 'Equipamentos', path: '/equipamentos' },
-  { label: 'Assistência técnica', path: '/assistencia-tecnica' },
-  { label: 'Automação comercial', path: '/automacao-comercial' },
-  { label: 'Sobre', path: '/sobre' },
-  { label: 'Contato', path: '/contato' },
-]
-
-const searchIndex = [
-  { path: '/', terms: ['início', 'home', 'principal'] },
-  {
-    path: '/sistemas-fiscais',
-    terms: ['sistema', 'sistemas', 'fiscal', 'fiscais', 'nota fiscal', 'nf-e', 'nfc-e', 'digisat', 'gestão'],
-  },
-  {
-    path: '/certificados-digitais',
-    terms: ['certificado', 'certificados', 'digital', 'digitais', 'e-cpf', 'e-cnpj'],
-  },
-  {
-    path: '/tef-smart-pos',
-    terms: ['tef', 'smart pos', 'pos', 'maquininha', 'pagamento', 'cartão'],
-  },
-  {
-    path: '/equipamentos',
-    terms: ['equipamento', 'equipamentos', 'impressora', 'computador', 'leitor', 'suprimentos'],
-  },
-  {
-    path: '/assistencia-tecnica',
-    terms: ['assistência', 'assistencia', 'técnica', 'tecnica', 'manutenção', 'manutencao', 'conserto', 'suporte'],
-  },
-  {
-    path: '/automacao-comercial',
-    terms: ['automação', 'automacao', 'comercial', 'comércio', 'loja'],
-  },
-  {
-    path: '/sobre',
-    terms: ['sobre', 'empresa', 'vtec', 'quem somos'],
-  },
-  {
-    path: '/contato',
-    terms: ['contato', 'telefone', 'whatsapp', 'endereço', 'endereco', 'localização'],
-  },
-]
-
-function normalizeText(value: string) {
-  return value
-    .normalize('NFD')
-    .replace(/[\u0300-\u036f]/g, '')
-    .toLowerCase()
-    .trim()
-}
+import { useState, type FocusEvent } from 'react'
+import { Link, NavLink, useLocation } from 'react-router-dom'
+import { ChevronDown, Menu, Search, X } from 'lucide-react'
+import Logo from './Logo'
+import MobileMenu from './MobileMenu'
+import SearchBar from './SearchBar'
+import { navigation } from '../data/navigation'
+import { site } from '../data/site'
 
 function Header() {
+  const location = useLocation()
+
+  // A troca de rota remonta o conteúdo do cabeçalho, o que fecha
+  // menu mobile, busca e dropdown — inclusive ao voltar/avançar
+  // no navegador — sem useEffect com setState.
+  return <HeaderInner key={location.pathname} />
+}
+
+function HeaderInner() {
   const [menuOpen, setMenuOpen] = useState(false)
   const [searchOpen, setSearchOpen] = useState(false)
-  const [searchTerm, setSearchTerm] = useState('')
-  const [searchMessage, setSearchMessage] = useState('')
-  const navigate = useNavigate()
+  const [dropdownOpen, setDropdownOpen] = useState<string | null>(null)
 
-  const closeMenu = () => setMenuOpen(false)
-
-  function handleSearch(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault()
-
-    const term = normalizeText(searchTerm)
-
-    if (!term) {
-      setSearchMessage('Digite o que você está procurando.')
-      return
+  function handleDropdownBlur(event: FocusEvent<HTMLLIElement>) {
+    if (!event.currentTarget.contains(event.relatedTarget as Node | null)) {
+      setDropdownOpen(null)
     }
-
-    const result = searchIndex.find((item) =>
-      item.terms.some((word) => normalizeText(word).includes(term) || term.includes(normalizeText(word))),
-    )
-
-    if (result) {
-      navigate(result.path)
-      setSearchTerm('')
-      setSearchMessage('')
-      setSearchOpen(false)
-      closeMenu()
-      return
-    }
-
-    setSearchMessage('Não encontramos esse assunto. Tente outra palavra ou fale com nossa equipe.')
   }
 
   return (
@@ -103,92 +36,121 @@ function Header() {
       <div className="top-bar">
         <div className="top-bar-inner">
           <a
-            href="https://wa.me/5588999572988"
+            href={site.whatsapp.url}
             target="_blank"
             rel="noreferrer"
           >
-            WhatsApp (88) 99957-2988
+            WhatsApp {site.whatsapp.display}
           </a>
           <Link to="/contato">Vamos conversar?</Link>
         </div>
       </div>
 
       <header className="site-header">
-      <div className="header-container">
-        <Link to="/" className="brand" onClick={closeMenu}>
-          <span className="brand-name">VTEC</span>
-          <span className="brand-description">INFORMÁTICA E AUTOMAÇÃO</span>
-        </Link>
+        <div className="header-container">
+          <Link
+            to="/"
+            className="brand"
+            aria-label="VTEC Informática e Automação — voltar para o início"
+            onClick={() => setMenuOpen(false)}
+          >
+            <Logo className="brand-logo" />
+          </Link>
 
-        <nav
-          className={`main-navigation ${menuOpen ? 'is-open' : ''}`}
-          aria-label="Navegação principal"
-        >
-          {navigation.map((item) => (
-            <NavLink
-              key={item.path}
-              to={item.path}
-              onClick={closeMenu}
-              end={item.path === '/'}
-              className={({ isActive }) =>
-                isActive ? 'nav-link active' : 'nav-link'
-              }
+          <nav aria-label="Navegação principal">
+            <ul className="main-navigation">
+              {navigation.map((item) => {
+                if (!item.children) {
+                  return (
+                    <li key={item.id} className="nav-item">
+                      <NavLink
+                        to={item.path}
+                        end={item.path === '/'}
+                        className={({ isActive }) =>
+                          isActive ? 'nav-link active' : 'nav-link'
+                        }
+                      >
+                        {item.label}
+                      </NavLink>
+                    </li>
+                  )
+                }
+
+                const isOpen = dropdownOpen === item.id
+
+                return (
+                  <li
+                    key={item.id}
+                    className="nav-item nav-item--dropdown"
+                    onMouseEnter={() => setDropdownOpen(item.id)}
+                    onMouseLeave={() => setDropdownOpen(null)}
+                    onFocus={() => setDropdownOpen(item.id)}
+                    onBlur={handleDropdownBlur}
+                  >
+                    <NavLink
+                      to={item.path}
+                      aria-haspopup="true"
+                      aria-expanded={isOpen}
+                      className={({ isActive }) =>
+                        isActive ? 'nav-link active' : 'nav-link'
+                      }
+                    >
+                      {item.label}
+                      <ChevronDown
+                        size={14}
+                        aria-hidden="true"
+                        className="nav-link-chevron"
+                      />
+                    </NavLink>
+
+                    {isOpen && (
+                      <ul className="nav-dropdown">
+                        {item.children.map((child) => (
+                          <li key={child.label}>
+                            <NavLink to={child.path}>{child.label}</NavLink>
+                          </li>
+                        ))}
+                      </ul>
+                    )}
+                  </li>
+                )
+              })}
+            </ul>
+          </nav>
+
+          <div className="header-actions">
+            <button
+              className="search-toggle"
+              type="button"
+              aria-label={searchOpen ? 'Fechar busca' : 'Abrir busca'}
+              aria-expanded={searchOpen}
+              onClick={() => {
+                setSearchOpen(!searchOpen)
+              }}
             >
-              {item.label}
-            </NavLink>
-          ))}
-        </nav>
+              {searchOpen ? <X size={21} /> : <Search size={21} />}
+            </button>
 
-        <div className="header-actions">
-          <button
-            className="search-toggle"
-            type="button"
-            aria-label={searchOpen ? 'Fechar busca' : 'Abrir busca'}
-            aria-expanded={searchOpen}
-            onClick={() => {
-              setSearchOpen(!searchOpen)
-              setSearchMessage('')
-            }}
-          >
-            {searchOpen ? <X size={21} /> : <Search size={21} />}
-          </button>
-
-          <button
-            className="menu-toggle"
-            type="button"
-            aria-label={menuOpen ? 'Fechar menu' : 'Abrir menu'}
-            aria-expanded={menuOpen}
-            onClick={() => setMenuOpen(!menuOpen)}
-          >
-            {menuOpen ? <X size={25} /> : <Menu size={25} />}
-          </button>
+            <button
+              className="menu-toggle"
+              type="button"
+              aria-label={menuOpen ? 'Fechar menu' : 'Abrir menu'}
+              aria-expanded={menuOpen}
+              onClick={() => setMenuOpen(!menuOpen)}
+            >
+              {menuOpen ? <X size={25} /> : <Menu size={25} />}
+            </button>
+          </div>
         </div>
-      </div>
 
-      {searchOpen && (
-        <form className="header-search" onSubmit={handleSearch}>
-          <input
-            type="search"
-            value={searchTerm}
-            onChange={(event) => {
-              setSearchTerm(event.target.value)
-              setSearchMessage('')
-            }}
-            placeholder="O que você está procurando?"
-            aria-label="Pesquisar no site"
-            autoFocus
-          />
-          <button type="submit" aria-label="Pesquisar">
-            <Search size={20} />
-          </button>
-          {searchMessage && (
-            <p className="search-message" role="status">
-              {searchMessage}
-            </p>
-          )}
-        </form>
-      )}
+        {searchOpen && (
+          <div className="header-search">
+            <SearchBar variant="header" autoFocus />
+          </div>
+        )}
       </header>
+
+      <MobileMenu open={menuOpen} onClose={() => setMenuOpen(false)} />
     </>
   )
 }

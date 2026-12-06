@@ -50,8 +50,8 @@ function Privacidade() {
         <ul>
           <li>
             <strong>Preferência sobre o aviso de cookies:</strong> quando
-            você escolhe “Aceitar” ou “Rejeitar” no aviso exibido no rodapé
-            da página, essa escolha é salva apenas no armazenamento local
+            você clica em “Entendi” no aviso exibido no rodapé da
+            página, essa escolha é salva apenas no armazenamento local
             do seu navegador, para não mostrar o aviso novamente.
           </li>
           <li>
@@ -70,7 +70,9 @@ function Privacidade() {
         </ul>
         <p>
           Não utilizamos cookies de rastreamento, publicidade ou
-          monitoramento de terceiros neste site.
+          monitoramento de terceiros neste site. Também não usamos
+          ferramentas de analytics: nenhuma informação de navegação é
+          enviada a serviços de medição de audiência.
         </p>
 
         <h2>3. Para que usamos essas informações</h2>
