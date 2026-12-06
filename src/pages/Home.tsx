@@ -1,4 +1,3 @@
-
 import { Link } from 'react-router-dom'
 import {
   ArrowRight,
@@ -97,6 +96,14 @@ function Home() {
               para sua empresa trabalhar com mais eficiência e praticidade.
             </p>
 
+            <p className="home-hero-facts">
+              <span>Desde 1998</span>
+              <span aria-hidden="true">•</span>
+              <span>Lavras da Mangabeira – CE</span>
+              <span aria-hidden="true">•</span>
+              <a href="tel:+5588999572988">(88) 99957-2988</a>
+            </p>
+
             <div className="home-hero-actions">
               <Link to="/contato" className="vtec-primary-button">
                 Fale com a VTEC <ArrowRight size={18} />
@@ -159,7 +166,6 @@ function Home() {
         <div className="vtec-content">
           <div className="home-institutional-inner">
             <div className="home-institutional-copy">
-              <span className="vtec-eyebrow">SOBRE A VTEC</span>
               <h2 id="home-institutional-title">
                 Tecnologia, confiança e experiência desde 1998.
               </h2>
@@ -175,52 +181,34 @@ function Home() {
                 atuação para automação comercial, sistemas fiscais,
                 pagamentos digitais e serviços técnicos.
               </p>
-              <Link to="/sobre" className="vtec-primary-button">
+              <blockquote className="home-quote">
+                <p>
+                  “Tecnologia próxima de quem faz o comércio acontecer.”
+                </p>
+                <footer>— VTEC Informática e Automação</footer>
+              </blockquote>
+              <Link to="/sobre" className="vtec-secondary-button">
                 Conheça a VTEC <ArrowRight size={18} />
               </Link>
             </div>
-
-            <div className="home-stats">
-              {stats.map(({ icon: Icon, number, label }) => (
-                <div className="home-stat" key={label}>
-                  <Icon size={30} aria-hidden="true" />
-                  <strong className="home-stat-number">{number}</strong>
-                  <span className="home-stat-label">{label}</span>
-                </div>
-              ))}
-            </div>
           </div>
-        </div>
-      </section>
 
-      <section
-        className="home-commitment"
-        aria-labelledby="home-commitment-title"
-      >
-        <div className="home-commitment-inner">
-          <span className="home-eyebrow">NOSSO COMPROMISSO</span>
-          <h2 id="home-commitment-title" className="visually-hidden">
-            Nosso compromisso
-          </h2>
-          <blockquote>
-            <p>
-              “Tecnologia próxima de quem faz o comércio acontecer.”
-            </p>
-            <footer>— VTEC Informática e Automação</footer>
-          </blockquote>
-          <p className="home-commitment-text">
-            Nosso trabalho é entender as necessidades de cada negócio e
-            apresentar soluções tecnológicas que contribuam para uma
-            rotina mais organizada e eficiente.
-          </p>
+          <div className="home-stats">
+            {stats.map(({ icon: Icon, number, label }) => (
+              <div className="home-stat" key={label}>
+                <Icon size={30} aria-hidden="true" />
+                <strong className="home-stat-number">{number}</strong>
+                <span className="home-stat-label">{label}</span>
+              </div>
+            ))}
+          </div>
         </div>
       </section>
 
       <section className="home-doubts" aria-labelledby="home-doubts-title">
         <div className="vtec-content">
           <div className="vtec-section-heading home-doubts-heading">
-            <span className="vtec-eyebrow">FICOU ALGUMA DÚVIDA?</span>
-            <h2 id="home-doubts-title">Fale com nossa equipe</h2>
+            <h2 id="home-doubts-title">Ficou alguma dúvida? Fale com nossa equipe</h2>
             <p>
               Entre em contato pelo WhatsApp ou por ligação e conheça as
               soluções da VTEC para a sua empresa.
