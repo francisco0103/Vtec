@@ -40,7 +40,7 @@ const areas = [
 
 function Sobre() {
   return (
-    <main className="vtec-page">
+    <div className="vtec-page">
       <section className="vtec-page-hero">
         <span className="vtec-eyebrow">CONHEÇA A VTEC</span>
         <h1>Experiência em tecnologia. Soluções para o seu negócio.</h1>
@@ -145,7 +145,7 @@ function Sobre() {
           </Link>
         </div>
       </section>
-    </main>
+    </div>
   )
 }
 
