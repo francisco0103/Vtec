@@ -4,13 +4,20 @@ import {
   Camera,
   ArrowRight,
 } from 'lucide-react'
+import PageMeta from '../components/PageMeta'
+import { site } from '../data/site'
 
 function Contato() {
   return (
-    <main className="vtec-page">
-      <section className="vtec-page-hero">
+    <div className="vtec-page">
+      <PageMeta
+        title="Contato"
+        description="Fale com a VTEC Informática e Automação pelo WhatsApp (88) 99957-2988 ou pelo Instagram @vtec_automacao. Rua Vicente Favela, 360 – Centro, Lavras da Mangabeira – CE."
+      />
+
+      <section className="vtec-page-hero" aria-labelledby="contato-titulo">
         <span className="vtec-eyebrow">ESTAMOS À DISPOSIÇÃO</span>
-        <h1>Vamos conversar?</h1>
+        <h1 id="contato-titulo">Vamos conversar?</h1>
         <p>
           Precisa de informações sobre nossos serviços ou soluções?
           Entre em contato com a equipe VTEC. Estamos prontos para
@@ -22,13 +29,13 @@ function Contato() {
         <div className="vtec-contact-grid">
           <a
             className="vtec-contact-card"
-            href="https://wa.me/5588999572988"
+            href={site.whatsapp.url}
             target="_blank"
             rel="noopener noreferrer"
           >
             <MessageCircle size={30} />
             <h2>WhatsApp</h2>
-            <p>(88) 99957-2988</p>
+            <p>{site.whatsapp.display}</p>
             <span>
               Iniciar conversa <ArrowRight size={16} />
             </span>
@@ -36,13 +43,13 @@ function Contato() {
 
           <a
             className="vtec-contact-card"
-            href="https://www.instagram.com/vtec_automacao/"
+            href={site.instagram.url}
             target="_blank"
             rel="noopener noreferrer"
           >
             <Camera size={30} />
             <h2>Instagram</h2>
-            <p>@vtec_automacao</p>
+            <p>{site.instagram.handle}</p>
             <span>
               Visitar perfil <ArrowRight size={16} />
             </span>
@@ -50,21 +57,28 @@ function Contato() {
 
           <a
             className="vtec-contact-card"
-            href="https://www.google.com/maps/search/?api=1&query=Rua+Vicente+Favela%2C+360%2C+Centro%2C+Lavras+da+Mangabeira%2C+CE"
+            href={site.address.mapsUrl}
             target="_blank"
             rel="noopener noreferrer"
           >
             <MapPin size={30} />
             <h2>Endereço</h2>
-            <p>Rua Vicente Favela, 360 – Centro</p>
-            <p>Lavras da Mangabeira – CE</p>
+            <p>{site.address.street}</p>
+            <p>{site.address.city} – CEP {site.address.cep}</p>
             <span>
               Ver localização <ArrowRight size={16} />
             </span>
           </a>
         </div>
+
+        <p className="contact-note">
+          O atendimento é feito diretamente pelo WhatsApp ou pelo
+          Instagram. <strong>Não há formulário de contato neste
+          site</strong> e nenhum mapa embutido: ao clicar em “Ver
+          localização”, você abre o Google Maps em uma nova aba.
+        </p>
       </section>
-    </main>
+    </div>
   )
 }
 

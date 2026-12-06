@@ -1,0 +1,40 @@
+/* Tokens da identidade visual da VTEC.
+   Azul-marinho é a cor principal; o azul médio é o destaque complementar;
+   o azul claro é usado apenas sobre fundos escuros. Não há laranja na
+   identidade — o verde do WhatsApp é mantido por ser a cor da marca
+   do próprio WhatsApp, usada só no botão flutuante. */
+
+:root {
+  /* Cores principais */
+  --color-primary: #0a1f44;
+  --color-navy: #0a1f44;
+  --color-navy-deep: #071736;
+  --color-dark: #0a1f44;
+
+  /* Destaque complementar (azul médio) e sua versão clara para fundos escuros */
+  --color-accent: #2060c0;
+  --color-blue: #2060c0;
+  --color-accent-light: #9cc3f5;
+  --color-accent-soft: #dce8fa;
+
+  /* Neutros */
+  --color-white: #ffffff;
+  --color-background: #ffffff;
+  --color-gray: #e8eaf0;
+  --color-pale: #edf4fc;
+  --color-surface: #f2f4f7;
+  --color-text: #26324a;
+  --color-muted: #596176;
+
+  /* Cor funcional do WhatsApp (marca de terceiros) */
+  --color-whatsapp: #25d366;
+  --color-whatsapp-dark: #1da851;
+
+  /* Tipografia */
+  --font-body: 'DM Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-heading: 'Space Grotesk', 'DM Sans', system-ui, sans-serif;
+
+  /* Medidas */
+  --content-width: 1200px;
+  --radius: 8px;
+}
