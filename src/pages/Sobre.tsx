@@ -1,4 +1,3 @@
-
 import { Link } from 'react-router-dom'
 import {
   ArrowRight,
@@ -9,7 +8,10 @@ import {
   ShoppingCart,
   Clock,
   MapPin,
+  User,
 } from 'lucide-react'
+import PageMeta from '../components/PageMeta'
+import { site } from '../data/site'
 
 const areas = [
   {
@@ -40,10 +42,15 @@ const areas = [
 
 function Sobre() {
   return (
-    <main className="vtec-page">
-      <section className="vtec-page-hero">
+    <div className="vtec-page">
+      <PageMeta
+        title="Sobre a VTEC"
+        description="Conheça a VTEC Informática e Automação, empresa fundada em 20 de março de 1998 em Lavras da Mangabeira – CE, com soluções em informática e automação comercial."
+      />
+
+      <section className="vtec-page-hero" aria-labelledby="sobre-titulo">
         <span className="vtec-eyebrow">CONHEÇA A VTEC</span>
-        <h1>Experiência em tecnologia. Soluções para o seu negócio.</h1>
+        <h1 id="sobre-titulo">Experiência em tecnologia. Soluções para o seu negócio.</h1>
         <p>
           Desde 1998, a VTEC Informática e Automação acompanha as
           necessidades de empresas e comércios, oferecendo soluções
@@ -93,6 +100,28 @@ function Sobre() {
               <span>Presença no Ceará</span>
             </div>
           </article>
+
+          <article>
+            <User size={28} />
+            <div>
+              <strong>{site.founder}</strong>
+              <span>Fundador da VTEC</span>
+            </div>
+          </article>
+        </div>
+
+        <div className="vtec-about-founder">
+          <span className="vtec-eyebrow">O FUNDADOR</span>
+          <h2>Quem fundou a VTEC</h2>
+          <p>
+            A VTEC Informática e Automação foi fundada por{' '}
+            <strong>{site.founder}</strong>, em 20 de março de 1998,
+            em Lavras da Mangabeira – CE. A empresa nasceu do comércio
+            de equipamentos e suprimentos de informática e cresceu
+            junto com as empresas e os comércios da região, ampliando
+            sua atuação para sistemas, automação comercial, pagamentos
+            digitais e serviços técnicos.
+          </p>
         </div>
 
         <div className="vtec-about-areas">
@@ -145,7 +174,7 @@ function Sobre() {
           </Link>
         </div>
       </section>
-    </main>
+    </div>
   )
 }
 
